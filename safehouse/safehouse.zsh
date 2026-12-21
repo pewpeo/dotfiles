@@ -11,7 +11,6 @@ safe() {
       --enable=docker \
       --enable=macos-gui \
       --add-dirs=~/.local/share/nvim \
-      --add-dirs=~/.local/state/ai-gateway \
       --add-dirs=~/.cache \
       --add-dirs=~/Library/Caches/cargo-zigbuild \
       --add-dirs=~/.claude \
@@ -19,8 +18,6 @@ safe() {
       --add-dirs=~/.config/gh \
       --add-dirs=~/.t3 \
       --add-dirs=~/Code \
-      --add-dirs-ro=~/.pi/agent \
-      --add-dirs-ro=~/.aclirc \
       --add-dirs-ro=~/.config/agent-safehouse \
       "$@"
 }

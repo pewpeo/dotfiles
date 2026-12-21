@@ -2,9 +2,8 @@
 # Sandboxed opencode wrapper. Must come first in PATH (~/bin/opencode).
 
 # remove ~/bin from path to avoid recursive calling opencode
-path=(${path:#$HOME/bin} $HOME/.opencode/bin /opt/homebrew/bin /opt/moia/bin)
+path=(${path:#$HOME/bin} $HOME/.opencode/bin /opt/homebrew/bin)
 source ~/.config/agent-safehouse/safehouse.zsh
-export AI_GATEAY_BROWSER_BUNDLE=app.zen-browser.zen
 
 # restrict to ~/Code if launched from HOME
 if [[ "$PWD" == "$HOME" ]]; then
