@@ -8,7 +8,7 @@ Sandboxed coding agents via [safehouse](https://github.com/eugene1g/agent-safeho
 | `local-overrides.sb` | `~/.config/agent-safehouse/local-overrides.sb` |
 | `bin/opencode`       | `~/bin/opencode`                               |
 
-Run `./install.sh` to symlink them.
+Run `./install.sh` to copy them.
 
 ## Setup notes
 
