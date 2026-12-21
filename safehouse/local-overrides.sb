@@ -1,0 +1,24 @@
+;; Local Safehouse overrides (loaded via --append-profile in safehouse.zsh)
+
+;; Podman's machine socket ~/.local/share/containers/podman/machine/podman.sock
+;; is a symlink into the per-user temp dir ($TMPDIR/podman/...). seatbelt matches
+;; the *resolved* real path, which the built-in docker profile does not allow, so
+;; connect() to the Docker/Podman API is denied. Re-allow the real socket path.
+(allow network-outbound
+    (remote unix-socket (path-regex #"/podman/podman-machine-default-api\.sock$")))
+
+;; rex server socket
+(allow file-write-data (home-literal "/Library/Application Support/rex/server.sock"))
+(allow network-outbound
+    (remote unix-socket (path-literal (string-append HOME_DIR "/Library/Application Support/rex/server.sock"))))
+
+;; tmux server sockets (any user/label)
+(allow file-write-data
+    (regex #"^/private/tmp/tmux-[0-9]+/"))
+(allow network-outbound
+    (remote unix-socket (path-regex #"^/private/tmp/tmux-[0-9]+/")))
+
+;; Launch Services must stat browser apps to honour the default-browser setting
+(allow file-read-metadata
+    (subpath "/Applications")
+    (home-subpath "/Applications"))
