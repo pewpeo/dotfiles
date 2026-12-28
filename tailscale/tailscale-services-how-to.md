@@ -1,4 +1,4 @@
-# Serve via via tailscale subdomain
+# Serve via tailscale subdomain
 
 Make services reachable via e.g.
 
@@ -20,6 +20,7 @@ https://login.tailscale.com/admin/services
 Create the services:
 
 ```text
+nextcloud
 immich
 jellyfin
 navidrome
@@ -56,6 +57,7 @@ sudo tailscale up --advertise-tags=tag:server
 And serve:
 
 ```shell
+sudo tailscale serve --service=svc:nextcloud --https=443 http://localhost:11000
 sudo tailscale serve --service=svc:navidrome --https=443 http://localhost:4533
 sudo tailscale serve --service=svc:immich --https=443 http://localhost:2283
 sudo tailscale serve --service=svc:jellyfin --https=443 http://localhost:8096
@@ -86,6 +88,11 @@ Expected config:
     "svc:navidrome": {
       "endpoints": {
         "tcp:443": "http://localhost:4533"
+      }
+    },
+    "svc:nextcloud": {
+      "endpoints": {
+        "tcp:443": "http://localhost:11000"
       }
     }
   }
